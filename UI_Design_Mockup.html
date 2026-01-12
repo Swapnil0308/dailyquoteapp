@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Quote App - UI Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            width: 100%;
+        }
+        
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .screens {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .phone {
+            background: #1a1a1a;
+            border-radius: 40px;
+            padding: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        
+        .phone::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 25px;
+            background: #1a1a1a;
+            border-radius: 0 0 20px 20px;
+            z-index: 2;
+        }
+        
+        .screen {
+            background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 9/19.5;
+        }
+        
+        .status-bar {
+            height: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1a1a1a;
+            padding-top: 15px;
+        }
+        
+        .screen-content {
+            padding: 20px;
+            height: calc(100% - 120px);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .screen-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 30px;
+        }
+        
+        .quote-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .quote-text {
+            font-size: 22px;
+            line-height: 1.6;
+            color: #2d3748;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        
+        .quote-author {
+            font-size: 16px;
+            color: #667eea;
+            font-weight: 600;
+            text-align: right;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: auto;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 16px;
+            border-radius: 15px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.2s;
+        }
+        
+        .btn:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .tab-bar {
+            height: 70px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 20px;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .tab {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #a0aec0;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .tab.active {
+            color: #667eea;
+        }
+        
+        .tab-icon {
+            width: 24px;
+            height: 24px;
+            font-size: 24px;
+        }
+        
+        .favorite-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+        }
+        
+        .favorite-item {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .favorite-text {
+            font-size: 16px;
+            color: #2d3748;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .favorite-author {
+            font-size: 14px;
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .empty-state {
+            text-align: center;
+            color: #a0aec0;
+            margin-top: 100px;
+        }
+        
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        
+        .empty-text {
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        .design-info {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .design-info h2 {
+            color: #667eea;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .design-info ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .design-info li {
+            padding: 10px 0;
+            color: #2d3748;
+            font-size: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .design-info li:last-child {
+            border-bottom: none;
+        }
+        
+        .design-info li::before {
+            content: '✓';
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 Daily Quote App - UI Design</h1>
+        
+        <div class="screens">
+            <!-- Home Screen -->
+            <div class="phone">
+                <div class="screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>●●●●</span>
+                    </div>
+                    <div class="screen-content">
+                        <div class="screen-title">Daily Quote</div>
+                        <div class="quote-card">
+                            <div class="quote-text">
+                                "The only way to do great work is to love what you do."
+                            </div>
+                            <div class="quote-author">— Steve Jobs</div>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-secondary">
+                                <span>❤️</span> Favorite
+                            </button>
+                            <button class="btn btn-secondary">
+                                <span>↗️</span> Share
+                            </button>
+                            <button class="btn btn-primary">
+                                <span>🔄</span> New Quote
+                            </button>
+                        </div>
+                    </div>
+                    <div class="tab-bar">
+                        <div class="tab active">
+                            <div class="tab-icon">🏠</div>
+                            <div>Home</div>
+                        </div>
+                        <div class="tab">
+                            <div class="tab-icon">⭐</div>
+                            <div>Favorites</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Favorites Screen with Items -->
+            <div class="phone">
+                <div class="screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>●●●●</span>
+                    </div>
+                    <div class="screen-content">
+                        <div class="screen-title">Favorites</div>
+                        <div class="favorite-list">
+                            <div class="favorite-item">
+                                <div class="favorite-text">
+                                    "The only way to do great work is to love what you do."
+                                </div>
+                                <div class="favorite-author">— Steve Jobs</div>
+                            </div>
+                            <div class="favorite-item">
+                                <div class="favorite-text">
+                                    "Life is what happens when you're busy making other plans."
+                                </div>
+                                <div class="favorite-author">— John Lennon</div>
+                            </div>
+                            <div class="favorite-item">
+                                <div class="favorite-text">
+                                    "Get busy living or get busy dying."
+                                </div>
+                                <div class="favorite-author">— Stephen King</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-bar">
+                        <div class="tab">
+                            <div class="tab-icon">🏠</div>
+                            <div>Home</div>
+                        </div>
+                        <div class="tab active">
+                            <div class="tab-icon">⭐</div>
+                            <div>Favorites</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Empty Favorites Screen -->
+            <div class="phone">
+                <div class="screen">
+                    <div class="status-bar">
+                        <span>9:41</span>
+                        <span>●●●●</span>
+                    </div>
+                    <div class="screen-content">
+                        <div class="screen-title">Favorites</div>
+                        <div class="empty-state">
+                            <div class="empty-icon">⭐</div>
+                            <div class="empty-text">No favorites yet</div>
+                            <p style="margin-top: 10px; font-size: 14px;">
+                                Start favoriting quotes to see them here
+                            </p>
+                        </div>
+                    </div>
+                    <div class="tab-bar">
+                        <div class="tab">
+                            <div class="tab-icon">🏠</div>
+                            <div>Home</div>
+                        </div>
+                        <div class="tab active">
+                            <div class="tab-icon">⭐</div>
+                            <div>Favorites</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="design-info">
+            <h2>Design Features</h2>
+            <ul>
+                <li><strong>Color Scheme:</strong> Purple gradient (#667eea to #764ba2) with clean white cards</li>
+                <li><strong>Typography:</strong> San Francisco (iOS system font) with clear hierarchy</li>
+                <li><strong>Navigation:</strong> Tab bar with Home and Favorites sections</li>
+                <li><strong>Cards:</strong> Rounded corners (20px) with subtle shadows for depth</li>
+                <li><strong>Buttons:</strong> Large, accessible touch targets with gradient primary actions</li>
+                <li><strong>Layout:</strong> Clean, spacious design with plenty of breathing room</li>
+                <li><strong>Animations:</strong> Smooth transitions and micro-interactions (implemented in code)</li>
+                <li><strong>Empty States:</strong> Friendly messaging when no favorites exist</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
